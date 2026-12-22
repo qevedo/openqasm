@@ -487,7 +487,13 @@ class Printer:
         return self.range(node)
 
     def expression_UnaryExpression(self, node: ast.UnaryExpression) -> str:
-        return node.op.value + self.wrapped(node.operand, _UNARY)
+        operand = self.wrapped(node.operand, _UNARY)
+        inner = node.operand
+        if isinstance(inner, ast.UnaryExpression) and inner.op is ast.UnaryOperator.PLUS:
+            # As the reference printer writes it; ``++a`` would be the
+            # concatenation token.
+            operand = f"({operand})"
+        return node.op.value + operand
 
     def expression_BinaryExpression(self, node: ast.BinaryExpression) -> str:
         precedence = _BINARY_PRECEDENCE[node.op]

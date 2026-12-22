@@ -82,10 +82,31 @@ def test_printing_is_stable_and_preserves_the_tree():
         "(a || b) && c",
         "(a + b)[0]",
         "!(a == b)",
+        "+a",
+        "-(+a)",
+        "+-a",
+        "+(+a)",
+        "+(+(+a))",
+        "!(+a)",
+        "a + +b",
+        "a - +b",
+        "+a ** 2",
+        "(+a) ** 2",
+        "+(a + b)",
+        "rz(+pi / 4)",
     ],
 )
 def test_parentheses_follow_precedence(source):
     assert dumps(parse_expression(source)) == source
+
+
+def test_repeated_unary_plus_never_prints_the_concatenation_token():
+    plus = ast.UnaryOperator.PLUS
+    nested = ast.UnaryExpression(plus, ast.UnaryExpression(plus, ast.Identifier("a")))
+    assert dumps(nested) == "+(+a)"
+    assert parse_expression(dumps(nested)) == nested
+    assert dumps(parse_expression("+ +a")) == "+(+a)"
+    assert dumps(parse("let a = b ++ c; int x = +1;")) == "let a = b ++ c;\nint x = +1;\n"
 
 
 def test_old_style_declarations_and_measurements_keep_their_spelling():

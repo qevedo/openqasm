@@ -8,7 +8,7 @@ Parse, check and print [OpenQASM 3](https://openqasm.com) programs in pure
 Python, with no dependencies.
 
 - **Parser**: the full OpenQASM 3.1 grammar, including the additions on the
-  specification's `main` branch (`nop`, dotted annotations, measurement
+  specification's `main` branch (`nop`, unary plus, dotted annotations, measurement
   `defcal` calls). It produces a typed AST with source locations and keeps
   comments.
 - **Semantic analysis**: scopes and visibility, `include` resolution
@@ -135,10 +135,10 @@ built on the ANTLR grammar of the specification. `tests/conformance/run.sh`
 checks this package against it:
 
 - the reference test suite runs unmodified against our parser and printer
-  (672 tests pass; 2 are expected differences, listed below);
+  (673 tests pass; 3 are expected differences, listed below);
 - a differential test parses the whole specification corpus with both
   parsers: example programs, grammar reference files, invalid statements and
-  every code block of the specification text (292 inputs, all agree);
+  every code block of the specification text (296 inputs, all agree);
 - the specification's example programs pass semantic analysis, except five
   that contain mistakes, which are reported.
 

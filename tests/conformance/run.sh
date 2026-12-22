@@ -13,7 +13,7 @@
 #   3. semantic checks of the specification's example programs.
 set -euo pipefail
 
-OPENQASM_REF="${OPENQASM_REF:-7fbf9e9eb3692a1288c014d6efd43523701886c6}"
+OPENQASM_REF="${OPENQASM_REF:-7e6a33c8e95a0f65137e2568e20c02bf7a9bc2a4}"
 ANTLR_VERSION="4.13.2"
 PYTHON="${PYTHON:-python}"
 

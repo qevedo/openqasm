@@ -178,6 +178,7 @@ class Comment(Node):
 
 class UnaryOperator(enum.Enum):
     NEGATE = "-"
+    PLUS = "+"
     BIT_NOT = "~"
     LOGICAL_NOT = "!"
 

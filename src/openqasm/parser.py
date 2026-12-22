@@ -1071,7 +1071,7 @@ class _Parser:
     def prefix(self) -> ast.Expression:
         token = self.peek()
         kind = token.kind
-        if kind in ("-", "~", "!"):
+        if kind in ("-", "+", "~", "!"):
             self.advance()
             operand = self.expression(_UNARY_POWER)
             return self.finish(ast.UnaryExpression(ast.UnaryOperator(kind), operand), token)

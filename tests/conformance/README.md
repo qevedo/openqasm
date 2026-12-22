@@ -25,6 +25,8 @@ deliberately do not meet:
 - `test_rejects_invalid_version[2.0]`: OpenQASM 2.0 programs are accepted.
 - `test_non_integer_physical_qubit_raises`: the test matches the exact wording
   of an ANTLR error; `$a` is rejected with a different message.
+- `test_double_plus_is_not_repeated_unary_plus`: the same; `++a` is rejected
+  with a different message.
 
 Two tests of the reference helpers `parse_version()` and
 `spec.supported_versions` are deselected because they never reach our code.

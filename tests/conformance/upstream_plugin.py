@@ -27,6 +27,9 @@ EXPECTED_DIFFERENCES = {
     # The test matches the wording of an ANTLR lexer error; '$a' is rejected
     # with a different message (see tests/test_lexer.py).
     "test_non_integer_physical_qubit_raises": "error message wording differs from ANTLR",
+    # '++a' is rejected, as the test wants, with our own message (see
+    # tests/test_parser.py).
+    "test_double_plus_is_not_repeated_unary_plus": "error message wording differs from ANTLR",
 }
 
 #: Upstream test files that test reference-only helpers and never reach our code.

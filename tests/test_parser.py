@@ -117,6 +117,28 @@ class TestExpressions:
         assert negation.operand.op is ast.BinaryOperator.POWER
         assert expression("2 ** -1").rhs == ast.UnaryExpression(ast.UnaryOperator.NEGATE, INT(1))
 
+    def test_unary_plus(self):
+        plus = ast.UnaryOperator.PLUS
+        assert expression("+a") == ast.UnaryExpression(plus, ID("a"))
+        assert expression("-+a") == ast.UnaryExpression(
+            ast.UnaryOperator.NEGATE, ast.UnaryExpression(plus, ID("a"))
+        )
+        twice = ast.UnaryExpression(plus, ast.UnaryExpression(plus, ID("a")))
+        assert expression("+ +a") == twice
+        assert expression("+(+a)") == twice
+        assert expression("a + +b") == ast.BinaryExpression(
+            ast.BinaryOperator.ADD, ID("a"), ast.UnaryExpression(plus, ID("b"))
+        )
+        # Binds like negation: looser than ``**``, tighter than ``*``.
+        assert expression("+2 ** 2").operand.op is ast.BinaryOperator.POWER
+        assert expression("+a * b").op is ast.BinaryOperator.MULTIPLY
+
+    @pytest.mark.parametrize("source", ["++a", "0++x", "+"])
+    def test_two_plus_signs_are_concatenation_not_unary_plus(self, source):
+        # ``++`` is one token; ``1 ++ a`` is a concatenation, valid only in an alias.
+        with pytest.raises(QasmSyntaxError):
+            expression(source)
+
     def test_left_associativity(self):
         assert expression("a - b - c").lhs == ast.BinaryExpression(
             ast.BinaryOperator.SUBTRACT, ID("a"), ID("b")

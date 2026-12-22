@@ -239,6 +239,10 @@ class Evaluator:
             if isinstance(value, Bits):
                 raise CannotEvaluate()
             return -value
+        if node.op is ast.UnaryOperator.PLUS:
+            if isinstance(value, Bits):
+                raise CannotEvaluate()
+            return +value
         if node.op is ast.UnaryOperator.LOGICAL_NOT:
             return not _truthy(value)
         if isinstance(value, Bits):

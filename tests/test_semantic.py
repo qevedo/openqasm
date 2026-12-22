@@ -263,6 +263,28 @@ def test_constant_values_are_computed():
     assert symbols["c"].value.value == 0b0110
 
 
+def test_unary_plus_keeps_values_and_types():
+    analysis = analyze(
+        parse(
+            "const int a = +5; const int b = -+a; const float c = + +2.5;"
+            " const int d = +true; const int[a] sized = 0;"
+        )
+    )
+    assert analysis.errors == []
+    symbols = analysis.globals.symbols
+    assert symbols["a"].value == 5
+    assert symbols["b"].value == -5
+    assert symbols["c"].value == 2.5
+    assert symbols["d"].value == 1 and symbols["d"].value is not True
+    assert_valid(
+        """
+        include "stdgates.inc";
+        qubit q; angle[8] theta = +pi / 2; duration w = +10ns; complex amplitude = +1.5im;
+        rz(+pi / 4) q; rz(+theta) q; delay[+w] q;
+        """
+    )
+
+
 class TestIncludes:
     def test_relative_to_the_including_file(self, tmp_path):
         (tmp_path / "lib").mkdir()

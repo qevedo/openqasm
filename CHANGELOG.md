@@ -4,6 +4,15 @@
 OpenQASM 2-only parser (`openqasm` 2.x) is maintained on the `v2` branch,
 which has its own changelog.
 
+## 3.0.2
+
+- The unary plus operator (`+a`, `-+a`, `rz(+pi / 4) q;`), added to the
+  specification's `main` branch in December 2026: `UnaryOperator.PLUS`. It
+  returns its operand unchanged and is valid wherever unary `-` is. `++` is
+  still the concatenation token, so the printer writes a plus under another unary
+  operator in parentheses, `+(+a)` and `-(+a)`, as the reference printer does.
+- The conformance suite runs against the specification at commit `7e6a33c`.
+
 ## 3.0.1
 
 - Relicensed from Apache 2.0 to MIT. The bundled `stdgates.inc` and
